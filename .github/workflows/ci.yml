@@ -70,8 +70,9 @@ jobs:
       - run: docker compose up -d --build
       - name: Check local application
         run: |
-          curl --fail --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:8000/health
-          curl --fail --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:3000/ > /tmp/veriscan.html
+          curl --fail --retry 20 --retry-all-errors --retry-delay 2 --retry-max-time 60 --max-time 5 http://127.0.0.1:8000/health > /tmp/veriscan-health.json
+          python3 -c 'import json; d=json.load(open("/tmp/veriscan-health.json")); assert d["status"] == "ok" and d["model_configured"] is False'
+          curl --fail --retry 20 --retry-all-errors --retry-delay 2 --retry-max-time 60 --max-time 5 http://127.0.0.1:3000/ > /tmp/veriscan.html
           grep -q 'VeriScan' /tmp/veriscan.html
       - name: Show service logs on failure
         if: failure()
