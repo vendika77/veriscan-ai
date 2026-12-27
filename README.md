@@ -50,6 +50,9 @@ cd apps/web && npm ci && npm test && npm run typecheck && npm run build
 ## Models
 See [registry contract](models/registry/README.md) and [candidate audit](models/registry/REVIEW.md). Only load manually vetted models whose license permits the intended use, with an independently verified checksum and a matching preprocessing/class contract. No model accuracy claims are made.
 
+## Offline benchmark
+The offline evaluation CLI supports source-separated dataset manifests, threshold metrics, and latency reports. See [benchmark setup and limitations](docs/BENCHMARK.md). Synthetic fixtures are not model accuracy evidence.
+
 ## CI and delivery
 
 The source repository is public. Never commit secrets, local models, datasets, scans or reports.

@@ -27,3 +27,10 @@ artifact. The Docker smoke test exposes services only on runner loopback.
 A clean audit is not proof of absence of vulnerabilities; review lockfiles, third-party
 terms, action versions, decoder behavior and model trust before production use.
 No production deployment or remote scanning is configured.
+
+## Offline benchmark data
+Keep actual datasets, private manifests and aggregate reports outside Git.
+The CLI verifies bounded local files and hashes and rejects path traversal and
+symlinks. Source rights and label attestations require manual review. Use a
+trusted immutable directory; never benchmark unauthorized personal content.
+No per-image scores or paths are emitted. See [benchmark guide](BENCHMARK.md).

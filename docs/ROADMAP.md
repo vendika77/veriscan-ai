@@ -45,3 +45,9 @@ Metadata-only candidate review and schema 2 local model engine added; synthetic 
 fixtures verify failure and success paths. Real candidate artifacts, independent SHA-256,
 license/NOTICE and actual graph verification, resource measurements, and benchmarks
 remain required before approving a model. See models/registry/REVIEW.md.
+
+## Issue #15 development checkpoint
+Offline benchmark CLI and dataset contract implemented; synthetic fixtures cover
+metrics, validation and CPU ONNX integration. A reviewed model and independently
+authorized real corpus, frozen evaluation protocol and measured results remain
+required. See [benchmark documentation](BENCHMARK.md).

@@ -20,3 +20,9 @@ Choose open-weight model with compatible deployment license, provenance, trainin
 
 ## Testing
 Backend unittest via TestClient; frontend pure validation and feedback tests, TypeScript and Next.js build in CI. Model-contract unit tests and a synthetic ONNX Runtime integration test run in the dedicated model-engine CI job. Add browser E2E, decoder fuzzing and benchmark tests in subsequent phases. Runtime configuration uses environment variable VERISCAN_MODEL_MANIFEST for local manual mode.
+
+## Offline model evaluation
+The local CLI uses versioned dataset manifests and the reviewed ONNX adapter.
+It evaluates one validation or held-out split at an explicit threshold and
+emits aggregate classification, subgroup and latency metrics. Failures are
+counted separately from predictions. See [benchmark contract](BENCHMARK.md).

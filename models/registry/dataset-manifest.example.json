@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "dataset_id": "replace-me",
+  "version": "1",
+  "synthetic": false,
+  "sources": [
+    {
+      "id": "source-0",
+      "provenance": "REPLACE with verified source",
+      "rights": "REPLACE with documented authorization",
+      "authorized": false
+    },
+    {
+      "id": "source-1",
+      "provenance": "REPLACE with verified source",
+      "rights": "REPLACE with documented authorization",
+      "authorized": false
+    },
+    {
+      "id": "source-2",
+      "provenance": "REPLACE with verified source",
+      "rights": "REPLACE with documented authorization",
+      "authorized": false
+    },
+    {
+      "id": "source-3",
+      "provenance": "REPLACE with verified source",
+      "rights": "REPLACE with documented authorization",
+      "authorized": false
+    }
+  ],
+  "samples": [
+    {
+      "path": "validation/real.png",
+      "sha256": "REPLACE_WITH_SHA256",
+      "label": "real",
+      "split": "validation",
+      "source_id": "source-0",
+      "condition": "original",
+      "generator_family": null
+    },
+    {
+      "path": "validation/ai.png",
+      "sha256": "REPLACE_WITH_SHA256",
+      "label": "ai",
+      "split": "validation",
+      "source_id": "source-1",
+      "condition": "original",
+      "generator_family": "replace-family-1"
+    },
+    {
+      "path": "test/real.png",
+      "sha256": "REPLACE_WITH_SHA256",
+      "label": "real",
+      "split": "test",
+      "source_id": "source-2",
+      "condition": "original",
+      "generator_family": null
+    },
+    {
+      "path": "test/ai.png",
+      "sha256": "REPLACE_WITH_SHA256",
+      "label": "ai",
+      "split": "test",
+      "source_id": "source-3",
+      "condition": "original",
+      "generator_family": "replace-family-3"
+    }
+  ]
+}

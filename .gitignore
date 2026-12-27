@@ -16,3 +16,5 @@ datasets/
 scans/
 reports/
 model.local.json
+dataset.local.json
+*.benchmark.json
