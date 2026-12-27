@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased (develop)
+
+- Metadata-only ONNX candidate audit; models remain unapproved. Schema 2 local engine verifies source/contract metadata, exact artifact SHA-256, graph constraints and CPU-only inference.
+- Explicit model readiness and fail-closed startup with evidence retained. Explicit preprocessing profiles and class ordering; raw scores remain uncalibrated.
+- Synthetic contract and real ONNX fixture tests; dedicated model-engine CI job. No model weights or benchmark claims.
+
 ## 0.1.1
 
 ### Scan reliability

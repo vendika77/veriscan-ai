@@ -1,11 +1,20 @@
 {
+  "schema_version": 2,
   "id": "REPLACE_WITH_REVIEWED_MODEL_ID",
   "version": "REPLACE_WITH_VERSION",
-  "license": "REPLACE_WITH_VERIFIED_LICENSE",
-  "source": "REPLACE_WITH_VERIFIED_SOURCE",
+  "revision": "REPLACE_WITH_IMMUTABLE_SOURCE_COMMIT",
+  "license": "Apache-2.0",
+  "source": "https://example.invalid/reviewed-model",
+  "license_reviewed": false,
+  "contract_reviewed": false,
+  "benchmark_status": "not_evaluated",
   "file": "model.onnx",
   "sha256": "REPLACE_WITH_VERIFIED_64_HEX_SHA256",
   "width": 224,
   "height": 224,
-  "ai_index": 1
+  "preprocess": "rgb_bilinear_minus1_1",
+  "labels": ["real", "ai"],
+  "input_name": "REPLACE_WITH_GRAPH_INPUT",
+  "output_name": "REPLACE_WITH_GRAPH_OUTPUT",
+  "opset": 17
 }

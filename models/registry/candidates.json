@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "purpose": "Metadata-only candidate registry; never a runtime configuration",
+  "reviewed_on": "2026-12-27",
+  "candidates": [
+    {
+      "id": "onnx-community/ai-image-detection-ONNX",
+      "artifact": "onnx/model.onnx",
+      "source": "https://huggingface.co/onnx-community/ai-image-detection-ONNX",
+      "declared_license": "Apache-2.0",
+      "source_revision": null,
+      "artifact_sha256": null,
+      "reported_size_mb": 343,
+      "width": 224,
+      "height": 224,
+      "preprocess": "rgb_bilinear_minus1_1",
+      "labels": ["real", "ai"],
+      "status": "metadata_reviewed_not_approved",
+      "verified_actual_graph_contract": false,
+      "benchmark_status": "not_evaluated"
+    },
+    {
+      "id": "Deckard618/imdet:pe_tiny",
+      "artifact": "pe_tiny/model.onnx",
+      "source": "https://huggingface.co/Deckard618/imdet",
+      "declared_license": "Apache-2.0",
+      "source_revision": null,
+      "artifact_sha256": null,
+      "reported_size_mb": 12.5,
+      "width": 256,
+      "height": 256,
+      "preprocess": "rgb_center_crop_bilinear_0_1",
+      "labels": ["ai", "real"],
+      "status": "metadata_reviewed_not_approved",
+      "verified_actual_graph_contract": false,
+      "benchmark_status": "not_evaluated"
+    }
+  ]
+}

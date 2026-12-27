@@ -39,3 +39,9 @@ Python dependency locking remains pending.
 The benchmark targets and thresholds must be selected after reviewing evaluation data;
 no accuracy percentage or release date is promised. A model failure must never be
 presented as proof of real or AI-generated content.
+
+## Issue #14 development checkpoint
+Metadata-only candidate review and schema 2 local model engine added; synthetic contract
+fixtures verify failure and success paths. Real candidate artifacts, independent SHA-256,
+license/NOTICE and actual graph verification, resource measurements, and benchmarks
+remain required before approving a model. See models/registry/REVIEW.md.

@@ -48,7 +48,7 @@ cd apps/web && npm ci && npm test && npm run typecheck && npm run build
 ```
 
 ## Models
-See [registry contract](models/registry/README.md). Only load manually vetted models whose license permits the intended use, with an independently verified checksum and a matching preprocessing/class contract. No model accuracy claims are made.
+See [registry contract](models/registry/README.md) and [candidate audit](models/registry/REVIEW.md). Only load manually vetted models whose license permits the intended use, with an independently verified checksum and a matching preprocessing/class contract. No model accuracy claims are made.
 
 ## CI and delivery
 

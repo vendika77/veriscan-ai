@@ -16,5 +16,5 @@ flowchart TD
 - Image engine and model detector have distinct interfaces. Avoid combining missing metadata or raw classifier outputs into a fake calibrated score.
 - Browser talks directly to loopback API. No external services and no reverse proxy needed for MVP. Non-loopback origins are not supported.
 - Data lifetime: request memory and current browser state. No app-level disk writes for scanned content. OS swap, crash dumps and browser behavior are outside this guarantee.
-- Runtime initializes a configured model explicitly; malformed manifest fails startup instead of silently replacing it.
+- Runtime explicitly validates the configured model; invalid manifests or initialization failures produce an observable error detector while evidence inspection continues.
 - Release gates: CI green, dependency/security review, license audit, documented benchmark and clear wording; optional model adapter may remain experimental.

@@ -9,14 +9,15 @@ Untrusted files, oversized/decompression-bomb images, metadata leakage, maliciou
 - Metadata field allowlist excludes GPS, artist and capture time; text lengths capped.
 - No intentional scan persistence, external lookup, model download, telemetry or file path handling.
 - no-store responses; no user-provided HTML; non-root containers; API read-only filesystem with temporary /tmp; concurrency and memory limit in recommended Docker run.
-- Optional model manifest records checksum, provenance and license; only explicitly trusted local files. A checksum alone does not prove safety or licensing.
+- Schema 2 model manifest requires reviewed license/provenance, exact contract, immutable revision, and SHA-256. Verified bytes go directly to the CPU runtime; external tensors, custom operator domains, local functions and training graphs are rejected. Model file and manifest sizes are capped. CPU runs are serialized with bounded runtime threads and telemetry disabled.
+- Failed model initialization no longer disables metadata inspection; health explicitly reports model status. A checksum and self-attested review do not prove safety or licensing.
 
 ## Residual risk
-Image decoders and ONNX models may contain vulnerabilities; models are executable-like trusted inputs and may reference external data. No sandbox beyond container controls, no authentication or multi-tenant resource isolation. Same-machine clients without an Origin header can access the API. Do not expose on LAN or Internet. No claim of secure erasure; OS/browser may retain data. Metadata may be falsified; scan outcomes cannot establish guilt or fabrication.
+Image decoders and ONNX models may contain vulnerabilities; models are executable-like trusted inputs. The engine rejects external tensor data, but native parsing, runtime resource exhaustion and other model/operator vulnerabilities remain possible. No sandbox beyond container controls, no authentication or multi-tenant resource isolation. Same-machine clients without an Origin header can access the API. Do not expose on LAN or Internet. No claim of secure erasure; OS/browser may retain data. Metadata may be falsified; scan outcomes cannot establish guilt or fabrication.
 Before public deployment: auth, CSRF/rate/resource controls, model and decoder sandboxing, TLS, dependency locking and vulnerability scans, penetration tests, secret management, retention policies and explicit consent flows.
 
 ## Report issues
-For security issues in the private repository use a private maintainer channel. Do not publish real user files or secrets in issues. Redact examples and use generated test fixtures.
+For security issues in the public repository use a private maintainer channel. Do not publish real user files or secrets in issues. Redact examples and use generated test fixtures.
 
 ## Public repository and automated checks
 The source is public; scans, secrets, model weights and datasets must stay local.

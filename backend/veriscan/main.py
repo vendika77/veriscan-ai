@@ -10,7 +10,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .engines.image import inspect_image, InvalidImage
-from .engines.model import LocalOnnxDetector, UnconfiguredDetector
+from .engines.model import LocalOnnxDetector, UnconfiguredDetector, UnavailableDetector, load_detector
 
 MAX_BYTES = 10 * 1024 * 1024
 ALLOWED_ORIGINS = {"http://localhost:3000", "http://127.0.0.1:3000"}
@@ -53,7 +53,7 @@ class ScanResult(BaseModel):
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     manifest = os.getenv("VERISCAN_MODEL_MANIFEST")
-    app.state.detector = LocalOnnxDetector(manifest) if manifest else UnconfiguredDetector()
+    app.state.detector = load_detector(manifest)
     yield
 
 
@@ -77,8 +77,11 @@ async def privacy_headers(request: Request, call_next):
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "model_configured": not isinstance(
-        app.state.detector, UnconfiguredDetector)}
+    detector = app.state.detector
+    status = "not_configured" if isinstance(detector, UnconfiguredDetector) else (
+        "error" if isinstance(detector, UnavailableDetector) else "ready")
+    return {"status": "ok", "model_configured": isinstance(detector, LocalOnnxDetector),
+            "model_status": status}
 
 
 def analyze(data: bytes, expected_format: str) -> ScanResult:
