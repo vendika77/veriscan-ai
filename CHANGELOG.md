@@ -24,6 +24,7 @@
 - CI adds dependency vulnerability audit, Docker Compose smoke test and a gated
   source-archive delivery artifact. See GitHub Actions for run results.
 - Expanded v0.2.0 evaluation, calibration, provenance and release gates.
+- Following the initial CI dependency audit, raised the Pillow requirement to 13.0.0 or later within major 13; audit remains a release gate, including the optional model dependencies.
 
 
 ## 0.1.0
