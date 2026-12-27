@@ -86,7 +86,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: git archive --format=zip --prefix=veriscan-ai/ -o veriscan-ai-source.zip HEAD
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: veriscan-ai-source
           path: veriscan-ai-source.zip
